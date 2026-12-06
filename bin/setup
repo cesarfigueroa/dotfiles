@@ -6,6 +6,7 @@ install_homebrew() {
 
 install_software() {
   brew install git
+  brew install neovim
   brew install node
   brew install yarn # npm alternative
   brew install rbenv # Ruby version management
@@ -33,14 +34,6 @@ install_apps() {
   done
 }
 
-install_vim() {
-  git clone git://github.com/b4winckler/vim.git
-  cd vim
-  ./configure --enable-rubyinterp --enable-multibyte --with-x --enable-clipboard
-  make && sudo make install
-  rm -r vim
-}
-
 configure_osx_flags() {
   defaults write -g ApplePressAndHoldEnabled -bool false
   defaults write com.apple.Finder FXPreferredViewStyle Nlsv
@@ -59,7 +52,6 @@ create_developer_directory() {
 install_homebrew
 install_software
 install_apps
-install_vim
 configure_osx_flags
 create_developer_directory
 
